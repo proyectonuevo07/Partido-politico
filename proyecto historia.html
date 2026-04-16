@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigación Histórica - El Partido en la 2da Guerra Mundial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        :root {
+            --primary: #4a0404;
+            --accent: #d4af37;
+            --bg-dark: #121212;
+            --glass: rgba(255, 255, 255, 0.05);
+            /* CAMBIA AQUÍ LA IMAGEN DE FONDO */
+            --hero-image: url('https://www.biografiasyvidas.com/monografia/hitler/fotos/hitler_mussolini_2.jpg');
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e5e5e5;
+            overflow-x: hidden;
+            transition: filter 0.3s ease;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(18, 18, 18, 0.8), #121212),
+                        var(--hero-image);
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Card Expansion Styles */
+        .expanded-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .expanded-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .card-expanded {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) scale(1) !important;
+            width: 95% !important;
+            max-width: 650px !important;
+            max-height: 90vh !important;
+            z-index: 101 !important;
+            overflow-y: auto !important;
+            cursor: default !important;
+            background: #1a1a1a !important;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8) !important;
+            border: 1px solid var(--accent) !important;
+            padding: 0 !important; /* Reset padding for header handling */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-expanded .relevante-header {
+            height: 250px !important;
+        }
+
+        .card-expanded .p-8, .card-expanded .p-6 {
+            padding: 2rem !important;
+        }
+
+        .close-expanded {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: var(--accent);
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 102;
+        }
+
+        /* Image Reveal Styles */
+        .card-image-reveal {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            margin-top: 0;
+        }
+
+        .card-expanded .card-image-reveal {
+            max-height: 300px;
+            opacity: 1;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-image-reveal img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hechos Relevantes Title Styling */
+        .relevante-header {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+        }
+
+        .relevante-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-dark), transparent);
+            z-index: 1;
+        }
+
+        .relevante-header h3 {
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent), transparent);
+            margin: 2rem 0;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* Mobile optimization for text */
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem;
+                line-height: 1.1;
+            }
+        }
+    </style>
+</head>
+<body class="custom-scrollbar">
+
+    <!-- Overlay para expansión -->
+    <div id="overlay" class="expanded-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card m-0 md:m-2 mx-auto left-0 right-0 max-w-7xl px-6 py-4 flex justify-between items-center transition-all duration-300" id="main-nav">
+        <div class="text-accent font-bold text-xl tracking-tighter">CCH VALLEJO</div>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide">
+            <a href="#inicio" class="hover:text-accent transition-colors">INICIO</a>
+            <a href="#datos" class="hover:text-accent transition-colors">DATOS</a>
+            <a href="#fechas" class="hover:text-accent transition-colors">CRONOLOGÍA</a>
+            <a href="#relevante" class="hover:text-accent transition-colors">HECHOS</a>
+        </div>
+        <button class="md:hidden text-accent" id="menu-toggle">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-bg-dark/95 backdrop-blur-xl flex flex-col items-center justify-center space-y-8 text-2xl font-bold hidden opacity-0 transition-opacity duration-300">
+        <button id="close-menu" class="absolute top-6 right-6 text-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <a href="#inicio" class="hover:text-accent transition">Inicio</a>
+        <a href="#datos" class="hover:text-accent transition">Datos</a>
+        <a href="#fechas" class="hover:text-accent transition">Cronología</a>
+        <a href="#relevante" class="hover:text-accent transition">Hechos</a>
+    </div>
+
+    <!-- Back to top -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 z-40 bg-primary/80 backdrop-blur-md text-white p-3 rounded-full opacity-0 translate-y-10 transition-all duration-300 hover:bg-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="min-h-screen flex items-center justify-center hero-gradient px-4 pt-20">
+        <div class="text-center max-w-4xl" data-aos="fade-up">
+            <span class="text-accent uppercase tracking-[0.3em] text-sm font-semibold mb-4 block">Investigación Histórica</span>
+            <h1 class="hero-title text-5xl md:text-7xl font-bold mb-6 text-white">El Partido Alemanen la Segunda Guerra Mundial</h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Un análisis detallado sobre el ascenso, estructura y el impacto global del partido durante el conflicto bélico más grande de la historia.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#datos" class="bg-primary text-white px-8 py-3 rounded-full font-semibold hover:bg-opacity-80 transition shadow-lg">Comenzar Lectura</a>
+                <a href="#equipo" class="glass-card px-8 py-3 rounded-full font-semibold hover:bg-white/10 transition">Ver Equipo</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-20 space-y-32">
+
+        <!-- Sección: Datos Generales -->
+        <section id="datos" class="scroll-mt-24">
+            <div class="flex items-center gap-4 mb-4">
+                <h2 class="text-3xl md:text-4xl font-bold">Datos Generales</h2>
+                <div class="h-[2px] flex-grow bg-accent/30"></div>
+            </div>
+            
+            <!-- Instrucciones -->
+            <div class="mb-12 flex items-center gap-3 text-accent/80 text-sm italic" data-aos="fade-in">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                </svg>
+                <span>Toca o haz clic en cualquier tarjeta para expandir la información.</span>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Tarjeta de Datos 1 -->
+                <div class="glass-card p-8 hover:border-accent/50 transition-colors" data-aos="fade-up">
+                    <div class="text-accent mb-4 flex justify-between items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Origen y Fundación</h3>
+                    <div class="text-gray-400 space-y-4">
+                        <div class="card-image-reveal">
+                            <img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/6810/production/_103504662_gettyimages-514877974.jpg.webp" alt="Historia Origen">
+                        </div>
+                        <p>
+                            El movimiento nació en 1919 como el Partido Obrero Alemán (DAP), transformándose en 1920 en el NSDAP (Partido Nazi) bajo el liderazgo de Adolf Hitler, prometiendo orden nacional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Datos 2 -->
+                <div class="glass-card p-8 hover:border-accent/50 transition-colors" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-accent mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Estructura Política</h3>
+                    <div class="text-gray-400 space-y-4">
+                        <div class="card-image-reveal">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Bundesarchiv_Bild_183-S38324%2C_Tag_von_Potsdam%2C_Adolf_Hitler%2C_Paul_v._Hindenburg.jpg/1280px-Bundesarchiv_Bild_183-S38324%2C_Tag_von_Potsdam%2C_Adolf_Hitler%2C_Paul_v._Hindenburg.jpg" alt="Estructura Política">
+                        </div>
+                        <p>
+                           El sistema se basó en el Führerprinzip (Liderazgo Único), donde la autoridad emanaba de Hitler hacia abajo sin cuestionamientos. Políticamente, el partido eliminó la democracia mediante la Ley de Plenos Poderes, estableciendo un Estado totalitario de partido único. La estructura se dividía en sectores jerárquicos
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Datos 3 -->
+                <div class="glass-card p-8 hover:border-accent/50 transition-colors" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-accent mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04m18.236 0a11.955 11.955 0 01-2.618 7.016 11.955 11.955 0 01-8.618 3.04 11.955 11.955 0 01-8.618-3.04 11.952 11.952 0 01-2.618-7.016m18.236 0L16 12a4 4 0 11-8 0l-1.382-2.618" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Ideología Central</h3>
+                    <div class="text-gray-400 space-y-4">
+                        <div class="card-image-reveal">
+                            <img src="https://www.yadvashem.org/sites/default/files/1937.jpg">
+                        </div>
+                        <p>
+                            El pensamiento del movimiento se articuló bajo el concepto de nacionalsocialismo, basado en la superioridad de la "raza aria" y el antisemitismo. Su objetivo principal era la obtención del Lebensraum (espacio vital), justificando la expansión territorial hacia el este de Europa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Cronología (Fechas) -->
+        <section id="fechas" class="scroll-mt-24">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold">Fechas Clave</h2>
+                <div class="h-[2px] flex-grow bg-accent/30"></div>
+            </div>
+
+            <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-accent before:to-transparent">
+                
+                <!-- Evento 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-right">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-accent bg-bg-dark text-accent shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                        <span class="text-xs font-bold">1933</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[45%] glass-card p-6">
+                        <h3 class="font-bold text-accent text-lg">Ascenso al Poder</h3>
+                        <div class="card-image-reveal">
+                            <img src="https://tierraadentro.fondodeculturaeconomica.com/wp-content/uploads/2021/07/800px-242-EB-6-43A_-_DPLA_-_1efd121f86de82fe26546c98307d52fa.jpg" alt="Ascenso 1933">
+                        </div>
+                        <p class="text-gray-400 mt-2">El 30 de enero de 1933, tras una serie de victorias electorales y maniobras políticas, Adolf Hitler fue nombrado Canciller de Alemania. Este evento marcó el inicio del desmantelamiento de la República de Weimar y el establecimiento de un régimen totalitario.</p>
+                    </div>
+                </div>
+
+                <!-- Evento 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-left">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-accent bg-bg-dark text-accent shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                        <span class="text-xs font-bold">1939</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[45%] glass-card p-6">
+                        <h3 class="font-bold text-accent text-lg">Invasión de Polonia</h3>
+                        <div class="card-image-reveal">
+                            <img src="https://static.dw.com/image/16374779_303.webp" alt="Invasión 1939">
+                        </div>
+                        <p class="text-gray-400 mt-2">El 1 de septiembre de 1939, las fuerzas alemanas cruzaron la frontera polaca, utilizando por primera vez la táctica de la "Blitzkrieg". Este acto provocó que Gran Bretaña y Francia declararan la guerra a Alemania, iniciando formalmente la Segunda Guerra Mundial.</p>
+                    </div>
+                </div>
+
+                <!-- Evento 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-right">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-accent bg-bg-dark text-accent shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                        <span class="text-xs font-bold">1945</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[45%] glass-card p-6">
+                        <h3 class="font-bold text-accent text-lg">Fin de la Guerra</h3>
+                        <div class="card-image-reveal">
+                            <img src="https://static.nationalgeographicla.com/files/styles/image_3200/public/germany-surrenders-wwii-og_0.webp?w=1600&h=900" alt="Fin Guerra 1945">
+                        </div>
+                        <p class="text-gray-400 mt-2">Tras años de conflicto, el avance aliado por el oeste y el imparable asedio soviético por el este llevaron al colapso del Tercer Reich. El 30 de abril de 1945, con Berlín bajo fuego enemigo, Adolf Hitler se suicidó en su búnker, marcando el fin de su régimen. Alemania firmó la rendición incondicional el 7 y 8 de mayo de 1945.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Hechos Relevantes -->
+        <section id="relevante" class="scroll-mt-24">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold">Hechos Relevantes</h2>
+                <div class="h-[2px] flex-grow bg-accent/30"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card overflow-hidden group" data-aos="zoom-in">
+                    <div class="relevante-header" style="background-image: url('https://encyclopedia.ushmm.org/images/large/1acda485-dab0-4e3a-bb0a-b27a63b167e8.jpg');">
+                        <h3 class="text-2xl font-bold text-white">Impacto Militar</h3>
+                    </div>
+                    <div class="p-8 text-gray-400">
+                        <div class="card-image-reveal">
+                            <img src="https://panel.myt.org.mx/storage/notes/March2020/ufPnSzdUBR7jStQOZq0l.jpg" alt="Impacto Militar">
+                        </div>
+                        <p>El Tercer Reich revolucionó la guerra moderna mediante la Blitzkrieg (Guerra Relámpago), una estrategia basada en la velocidad y la coordinación masiva entre blindados y aviación. El régimen impulsó un rearme sin precedentes, desarrollando tecnología avanzada como los tanques Tiger, los primeros aviones a reacción (Me 262) y misiles de largo alcance (V2). Bajo una estructura de disciplina absoluta y una fe ciega en el mando militar, Alemania logró someter a gran parte de Europa en tiempo récord, transformando para siempre las tácticas de combate global y la ingeniería de defensa.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card overflow-hidden group" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="relevante-header" style="background-image: url('https://www.annefrank.org/media/filer_public_thumbnails/filer_public/bc/50/bc500fd2-7025-4852-b8d2-0cb421d1f43a/010_-_boekverbranding_1933_3038_newline.jpg__2160x1296_q85_crop_subsampling-2_upscale.jpg');">
+                        <h3 class="text-2xl font-bold text-white">Control Social</h3>
+                    </div>
+                    <div class="p-8 text-gray-400">
+                        <div class="card-image-reveal">
+                            <img src="https://s1.significados.com/foto/bundesarchiv-bild-183-c12671-nurnberg-reichsparteitag-rad-parade.jpg?class=article" alt="Control Social">
+                        </div>
+                        <p>El régimen impuso un dominio absoluto a través del terror y la propaganda. Mediante la Gestapo (policía secreta) y las SS, se eliminó cualquier rastro de disidencia, incentivando la denuncia entre ciudadanos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Equipo -->
+        <section id="equipo" class="scroll-mt-24 text-center">
+            <div class="glass-card p-12 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold mb-6 text-accent">Equipo de Investigación</h2>
+                <div class="space-y-4 text-gray-300">
+                    <p class="italic text-sm text-gray-500 mb-4">Escuela: CCH Vallejo - Materia de Historia</p>
+                    <ul class="space-y-2">
+                        <li>Integrante 1 - José Angel</li>
+                        <li>Integrante 2 - Carlos Ivan</li>
+                        <li>Integrante 3 - Mila Romina</li>
+                        <li>Integrante 4 - Byron Miguel</li>
+                        <li>Integrante 5 - De los Santos Hanzel</li>
+                        <li>Integrante 6 - Luis Gerardo</li>
+                        <li>Integrante 7 - Demian Rojas</li>
+                        <li>Integrante 8 - Ashly Charlotte</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-10 text-center text-gray-600 text-sm border-t border-white/5">
+        <p>© 2026 - Exposición de Historia CCH Vallejo</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Inicializar animaciones
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = mobileMenu.querySelectorAll('a');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            setTimeout(() => {
+                mobileMenu.classList.toggle('opacity-0');
+            }, 10);
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        closeMenu.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll Effects (Nav & Back to top)
+        const nav = document.getElementById('main-nav');
+        const backToTop = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', function() {
+            // Nav effect
+            if (window.scrollY > 50) {
+                nav.classList.add('md:m-0', 'bg-bg-dark/90');
+                nav.classList.remove('md:m-2');
+            } else {
+                nav.classList.remove('md:m-0', 'bg-bg-dark/90');
+                nav.classList.add('md:m-2');
+            }
+
+            // Back to top visibility
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'translate-y-10');
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-10');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Card Expansion Logic
+        const overlay = document.getElementById('overlay');
+        const cards = document.querySelectorAll('.glass-card:not(nav)');
+
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                // Prevenir expansión si ya está expandida o si es el nav
+                if (card.classList.contains('card-expanded') || card.tagName === 'NAV') return;
+
+                const expandedCard = card.cloneNode(true);
+                expandedCard.classList.add('card-expanded');
+                
+                // Añadir botón de cerrar
+                const closeBtn = document.createElement('div');
+                closeBtn.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                `;
+                closeBtn.className = 'close-expanded';
+                expandedCard.appendChild(closeBtn);
+
+                document.body.appendChild(expandedCard);
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+
+                const closeAll = () => {
+                    expandedCard.remove();
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                };
+
+                closeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    closeAll();
+                });
+
+                overlay.addEventListener('click', closeAll);
+            });
+        });
+    </script>
+</body>
+</html>
